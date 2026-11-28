@@ -513,9 +513,9 @@ var PLAN = {
     { id:"cr", nm:"坐姿绳索划船", sets:2, reps:"10–12", load:"35–40", rest:90,
       cue:"胸挺住不后仰；肘贴身往后拉；末端夹一下再回",
       tell:"肩胛之间 + 背阔酸", vid:V("坐姿绳索划船") },
-    { id:"inc", nm:"上斜哑铃推 30°", sets:2, reps:"8–10", load:"15–17.5", rest:90,
-      cue:"同 A 日动作，这里只补 2 组，不做到力竭",
-      tell:"上胸有泵感就收", vid:V("上斜哑铃卧推 30度") },
+    { id:"mip", nm:"器械上斜推胸", sets:2, reps:"8–12", load:"自选", rest:90,
+      cue:"座椅调到手柄在锁骨下方一点（调高就变推肩）；座椅往前挪，让胸先被拉开再推；3 秒离心 + 顶端停 1 秒；这 2 组可以打到接近力竭，有机器兜着不会压胸",
+      tell:"上胸（锁骨下方）烧，前束不先累、肩不顶", vid:V("器械上斜推胸 上胸") },
     { id:"fly", nm:"坐姿夹胸", sets:2, reps:"12–15", load:"40", rest:60,
       cue:"手臂不完全伸直、肘微屈固定；夹住 1 秒；肩不前顶",
       tell:"胸中间夹紧感 —— 是夹不是推", vid:V("坐姿夹胸 器械 教学") },
@@ -601,7 +601,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.17 · 2026-11-26";
+var VER = "v5.18 · 2026-11-29";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
