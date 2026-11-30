@@ -601,7 +601,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.21 · 2026-12-01";
+var VER = "v5.22 · 2026-12-01";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -879,22 +879,28 @@ function newHis(){
   var g = dateKey(GEN);
   return his.filter(function(h){ return h && h.date && dateKey(h.date) >= g; });
 }
-/* 老版本没存过游标（或存坏了）：按最近一条新记录的日子补算下一个，
-   免得刚练完 B，第二天又被推回 A。补算完就写回去，以后不用再猜。 */
+/* 游标不再当「可信状态」，每次打开都按最新一条记录重算：
+   记录才是事实，游标只是它的影子。这样旧版本留下的错游标（比如练完 C 还写着 B）
+   一进来就被纠正，不可能落后。没有新记录时才用存着的值，默认从 A 开始。 */
 (function(){
-  if(typeof cyc === "number" && cyc >= 0 && cyc < CYCLE.length) return;
-  cyc = 0;
-  var nh = newHis(), best = null, bk = "";
+  var nh = newHis(), best = null, bk = 0, bt = -1;
   nh.forEach(function(h){
     if(!h || !h.date) return;
-    var k = dateKey(h.date);
-    if(k > bk){ bk = k; best = h; }
+    var k = dateKey(h.date), t = h.ts || 0;
+    if(k > bk){ best = h; bk = k; bt = t; }
+    else if(k === bk && t >= bt){ best = h; bt = t; }
   });
-  if(!best){ wr(LS_CYC, cyc); return; }
-  var d = recDay(best);
-  for(var i = 0; i < CYCLE.length; i++){
-    if(CYCLE[i] === d){ cyc = (i + 1) % CYCLE.length; break; }
+  if(!best){
+    /* 一条新记录都没有：从 A 开始，别沿用可能过期的旧游标 */
+    cyc = 0;
+    wr(LS_CYC, cyc);
+    return;
   }
+  var d = recDay(best), nxt = 0, found = false;
+  for(var i = 0; i < CYCLE.length; i++){
+    if(CYCLE[i] === d){ nxt = (i + 1) % CYCLE.length; found = true; break; }
+  }
+  cyc = found ? nxt : 0;
   wr(LS_CYC, cyc);
 })();
 /* 最近一次完成的训练（按日期，其次按时刻） */
