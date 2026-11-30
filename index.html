@@ -469,7 +469,7 @@
 function V(q){ return "https://search.bilibili.com/all?keyword=" + encodeURIComponent(q); }
 
 var PLAN = {
-  A: { name:"A · 上肢推", sub:"周一 · 胸主导 · 约 50 分钟", hex:"var(--a)", items:[
+  A: { name:"A · 上肢推", sub:"胸主导 · 约 50 分钟", hex:"var(--a)", items:[
     { id:"bbp", nm:"杠铃卧推", sets:4, reps:"6–8", load:"55–60 含杆", rest:180,
       cue:"先单车 5 分钟 + 弹力带外旋 2×15；空杆 20×10 → 30×5 → 40×3 → 50×2 再上工作重量；肩胛后下压住不松、脚踩实；杠铃落到乳头上方一点，肘约 45–60° 不外展；放架子保险销，单人别硬顶最后一组",
       tell:"胸整体吃力、三头跟着酸；肩前侧不疼、不塌肩、不晃", vid:V("杠铃卧推 正确姿势") },
@@ -489,7 +489,7 @@ var PLAN = {
       cue:"绳高于头，往额头方向拉；末端外旋（手背朝上）",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") }
   ]},
-  B: { name:"B · 下肢蹲", sub:"周二 · 唯一腿日 · 约 45 分钟", hex:"var(--b)", items:[
+  B: { name:"B · 下肢蹲", sub:"唯一腿日 · 约 45 分钟", hex:"var(--b)", items:[
     { id:"sq", nm:"杠铃深蹲", sets:4, reps:"6–8", load:"70 含杆", rest:180,
       cue:"先单车 5 分钟 + 徒手深蹲 15 下；空杆 10 → 40 做 5 再上重量；屁股先往后坐再往下；膝盖跟脚尖；全程别塌腰",
       tell:"大腿前侧 + 臀酸，腰不酸、膝盖不内扣", vid:V("杠铃深蹲 新手 教学") },
@@ -506,7 +506,7 @@ var PLAN = {
       cue:"下背贴地，用腹把胸口卷起来；别用手拉脖子；幅度小、顶端停 1 秒",
       tell:"上腹收紧到发烫，脖子不酸", vid:V("负重卷腹 腹直肌") }
   ]},
-  C: { name:"C · 上肢拉", sub:"周四 · 背主导 · 约 55 分钟", hex:"var(--c)", items:[
+  C: { name:"C · 上肢拉", sub:"背主导 · 约 55 分钟", hex:"var(--c)", items:[
     { id:"pd", nm:"对握高位下拉", sets:6, reps:"10–12", load:"45–50", rest:120,
       cue:"先让肩胛上回旋，再用手肘往下带；胸口微微上提",
       tell:"腋下外沿 + 背阔外沿酸，二头不先累", vid:V("对握高位下拉") },
@@ -552,7 +552,7 @@ var PLAN = {
       cue:"先卷腹再抬腿，别甩；控制下放 2 秒；身体不晃",
       tell:"下腹收紧，肩不耸", vid:V("悬垂举腿 下腹") }
   ]},
-  E: { name:"E · 肩 + 手臂", sub:"周六 · 中束主导 · 约 40 分钟", hex:"#c9a227", items:[
+  E: { name:"E · 肩 + 手臂", sub:"中束主导 · 约 40 分钟", hex:"#c9a227", items:[
     { id:"lat2", nm:"侧平举", sets:5, reps:"12–15", load:"10", rest:60,
       cue:"末组可降到 7.5 做 15 下；抬到肩平停，不耸肩",
       tell:"中束烧，斜方不酸", vid:V("哑铃侧平举 中束") },
@@ -569,7 +569,7 @@ var PLAN = {
       cue:"下压 12 + 弯举 12，中间不歇；一轮做完再休息",
       tell:"手臂泵感上来，肘不疼", vid:V("三头二头 超级组") }
   ]},
-  L: { name:"轻日 · 有氧 + 核心", sub:"周三 / 周日 · 20–30 分钟，不透支", hex:"#8a8f99", items:[
+  L: { name:"轻日 · 有氧 + 核心", sub:"有氧 + 核心 · 20–30 分钟，不透支", hex:"#8a8f99", items:[
     { id:"card", nm:"有氧", sets:1, reps:"20–25 分钟", load:"快走/单车", rest:0,
       cue:"能说话但不能唱歌的强度；不追心率，只求出汗",
       tell:"结束时觉得还能再来 10 分钟 —— 轻日的标准是不能累", vid:V("低强度有氧 心率区间") },
@@ -590,8 +590,8 @@ var PLAN = {
 };
 
 var ORDER = ["A","B","C","D","E","L"];
-/* 练的顺序（不是「星期几练哪块」）：A 推 → B 蹲 → 轻 → C 拉 → D 后链 → E 肩臂 → 轻，一轮 7 天，5 硬 + 2 轻。
-   卡片上的「周一/周四」只是参考；排期只认这个顺序和「新一套」的记录，
+/* 练的顺序：A 推 → B 蹲 → 轻 → C 拉 → D 后链 → E 肩臂 → 轻，一轮 7 次训练，5 硬 + 2 轻。
+   不看星期几，也不要求从周一开始；哪天练、练哪天，只看顺序和「新一套」的记录，
    免得换了计划、周中才开始，一上来就被推到半截去。 */
 var CYCLE = ["A","B","L","C","D","E","L"];
 
@@ -601,7 +601,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.19 · 2026-11-30";
+var VER = "v5.21 · 2026-12-01";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -991,7 +991,7 @@ function renderFit(){
      + '</div>'
      + '<div class="tiny muted" style="margin-top:8px;line-height:1.7">'
      + '排期规则：按 A→B→轻→C→D→E→轻 的顺序走，练了哪个就推下一个，跳过的自动略过；'
-     + '卡片上的「周X」只是参考，不算排期依据。想临时换顺序就直接点那张卡片。</div>'
+     + '不看星期几，从哪天开始都行。想临时换顺序就直接点那张卡片。</div>'
      + '<div class="tiny muted" style="margin-top:8px;line-height:1.7">'
      + '递进：规定的次数全做到、最后一组还剩 1 下力气（RIR 1）→ 下次先加次数，次数顶满再加重量'
      + '（哑铃 +2.5/只，杠铃 +5，器械 +5）。<br>'
@@ -1395,7 +1395,12 @@ function bindPhotoView(){
 /* ---- 第 3 栏：每日心得 ---- */
 function renderNotes(){
   if(!NOTE_DATE) NOTE_DATE = todayStr();
-  var keys = Object.keys(notes).sort().reverse();
+  /* 日期是「2026-12-1」这种不补零格式，直接按字符串排会跨月错位（9 月会跑到 12 月后面），
+     所以统一换成 dateKey 的数字再比。 */
+  var keys = Object.keys(notes).sort(function(a,b){
+    var ka = dateKey(a), kb = dateKey(b);
+    return ka < kb ? 1 : (ka > kb ? -1 : 0);
+  });
   var h = '';
   h += '<div class="row" style="margin:14px 0 10px">'
      +   '<div class="grow"><b style="font-size:17px;font-variant-numeric:tabular-nums">'+NOTE_DATE+'</b>'
@@ -1578,7 +1583,10 @@ function importData(){
         p.history.forEach(function(h){
           if(h && h.date && h.day && !seen[h.date + "|" + h.day]){ his.push(h); seen[h.date + "|" + h.day] = 1; nh++; }
         });
-        his.sort(function(a,b){ return (a.date||"") < (b.date||"") ? -1 : 1; });
+        his.sort(function(a,b){
+          var ka = dateKey(a.date||""), kb = dateKey(b.date||"");
+          return ka < kb ? -1 : (ka > kb ? 1 : 0);
+        });
         wr(LS_HIS, his);
       }
       var nn = 0;
@@ -1712,6 +1720,8 @@ function finishSession(){
   if(!merged) his.push({ ts:Date.now(), date:dt, day:S.day, sets:dn, total:total });
   wr(LS_HIS,his);
   cycNext(S.day);
+  /* 练完立刻把日历刷一遍，切到「训练记录」时当天的记号必须已经在 */
+  try{ renderCalendar(); }catch(e){}
   clearSess(); closeRest(); dropAwake();
 
   var dayName = PLAN[S.day].name;
