@@ -601,7 +601,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.22 · 2026-12-01";
+var VER = "v5.23 · 2026-12-01";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -882,7 +882,7 @@ function newHis(){
 /* 游标不再当「可信状态」，每次打开都按最新一条记录重算：
    记录才是事实，游标只是它的影子。这样旧版本留下的错游标（比如练完 C 还写着 B）
    一进来就被纠正，不可能落后。没有新记录时才用存着的值，默认从 A 开始。 */
-(function(){
+function recalcCyc(){
   var nh = newHis(), best = null, bk = 0, bt = -1;
   nh.forEach(function(h){
     if(!h || !h.date) return;
@@ -902,7 +902,8 @@ function newHis(){
   }
   cyc = found ? nxt : 0;
   wr(LS_CYC, cyc);
-})();
+}
+recalcCyc();
 /* 最近一次完成的训练（按日期，其次按时刻） */
 function latestHis(){
   var best = null, bk = -1, bt = -1;
@@ -1090,6 +1091,7 @@ function renderCalendar(){
       sel.items.forEach(function(x){
         h += '<div class="small" style="margin-top:7px">'+PLAN[recDay(x) || x.day].name+' · <b>'+x.sets+'</b>/'+x.total+' 组</div>';
       });
+      h += '<button class="btn-sm btn-soft" data-delrec="'+SELKEY+'" style="margin-top:10px">删掉这天的记录</button>';
     } else {
       h += '<div class="small muted" style="margin-top:7px">这天没有训练记录</div>';
     }
@@ -1141,6 +1143,19 @@ function renderCalendar(){
     if(bk){
       var dk = bk.getAttribute("data-back");
       startSession(dk, null, SELKEY);
+      return;
+    }
+    var dr = e.target.closest("[data-delrec]");
+    if(dr){
+      var dd = dr.getAttribute("data-delrec");
+      if(confirm("删掉 " + dd + " 这天的训练记录？\n删了之后顺序会按剩下的记录重算，日历也会跟着变。")){
+        his = his.filter(function(x){ return x.date !== dd; });
+        wr(LS_HIS, his);
+        recalcCyc();
+        SELKEY = null;
+        renderCalendar();
+        toast("已删除 " + dd + " 的记录");
+      }
       return;
     }
     var ph = e.target.closest("[data-pid]");
