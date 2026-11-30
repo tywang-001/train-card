@@ -590,10 +590,11 @@ var PLAN = {
 };
 
 var ORDER = ["A","B","C","D","E","L"];
-/* 练的顺序：A 推 → B 蹲 → 轻 → C 拉 → D 后链 → E 肩臂 → 轻，一轮 7 次训练，5 硬 + 2 轻。
+/* 练的顺序：A 推 → B 蹲 → 轻 → C 拉 → E 肩臂 → D 背宽 → 轻，一轮 7 次训练，5 硬 + 2 轻。
+   把 E 放在 C 和 D 中间，是为了两次背之间隔一天（C 是背主项，D 是背宽度补充）。
    不看星期几，也不要求从周一开始；哪天练、练哪天，只看顺序和「新一套」的记录，
    免得换了计划、周中才开始，一上来就被推到半截去。 */
-var CYCLE = ["A","B","L","C","D","E","L"];
+var CYCLE = ["A","B","L","C","E","D","L"];
 
 /* ================= 存储 ================= */
 var LS_LOAD="sm_loads_v1", LS_HIS="sm_his_v1", LS_CFG="sm_cfg_v1", LS_SESS="sm_sess_v1", LS_NOTE="sm_notes_v1", LS_CYC="sm_cyc_v1";
@@ -601,7 +602,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.23 · 2026-12-01";
+var VER = "v5.24 · 2026-12-01";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -997,7 +998,7 @@ function renderFit(){
              : '这个浏览器存不住数据，练完先到「设置」里导出，下次可以导入找回来')
      + '</div>'
      + '<div class="tiny muted" style="margin-top:8px;line-height:1.7">'
-     + '排期规则：按 A→B→轻→C→D→E→轻 的顺序走，练了哪个就推下一个，跳过的自动略过；'
+     + '排期规则：按 A→B→轻→C→E→D→轻 的顺序走，练了哪个就推下一个，跳过的自动略过；'
      + '不看星期几，从哪天开始都行。想临时换顺序就直接点那张卡片。</div>'
      + '<div class="tiny muted" style="margin-top:8px;line-height:1.7">'
      + '递进：规定的次数全做到、最后一组还剩 1 下力气（RIR 1）→ 下次先加次数，次数顶满再加重量'
