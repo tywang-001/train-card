@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="健">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" href="favicon.ico" sizes="any">
 <title>训练卡 · 五练</title>
 <style>
   :root{
@@ -489,30 +493,36 @@ var PLAN = {
       cue:"绳高于头，往额头方向拉；末端外旋（手背朝上）",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") }
   ]},
-  B: { name:"B · 下肢蹲", sub:"唯一腿日 · 约 45 分钟", hex:"var(--b)", items:[
+  B: { name:"B · 下肢蹲", sub:"唯一腿日 · 约 55 分钟", hex:"var(--b)", items:[
     { id:"sq", nm:"杠铃深蹲", sets:4, reps:"6–8", load:"70 含杆", rest:180,
       cue:"先单车 5 分钟 + 徒手深蹲 15 下；空杆 10 → 40 做 5 再上重量；屁股先往后坐再往下；膝盖跟脚尖；全程别塌腰",
       tell:"大腿前侧 + 臀酸，腰不酸、膝盖不内扣", vid:V("杠铃深蹲 新手 教学") },
     { id:"lp", nm:"腿举", sets:3, reps:"10–12", load:"120 起", rest:120,
       cue:"背和腰贴住靠垫、别拱起来；下到大腿约 90°；膝盖始终跟脚尖同向，别锁死；选到第 12 次刚好力竭的重量",
       tell:"大腿前侧烧，膝盖不疼、腰不顶", vid:V("腿举 正确姿势") },
-    { id:"rdl", nm:"罗马尼亚硬拉", sets:2, reps:"8–10", load:"60–65", rest:120,
-      cue:"膝微屈固定；髋往后推、杆贴腿下到大腿中段；背不圆、别用腰提；全书只留这 2 组髋铰链，做满就够",
-      tell:"大腿后侧被拉开，腰不酸", vid:V("罗马尼亚硬拉 RDL 教学") },
+    { id:"sdl", nm:"哑铃直腿硬拉", sets:2, reps:"8–10", load:"20–25/手", rest:120,
+      cue:"双脚与髋同宽，哑铃贴大腿前侧；膝微屈固定，髋往后推、哑铃顺腿滑到小腿中段；背保持平别拱；起来用臀和腘绳把髋顶回来，别用腰提；握力先累就换壶铃或加助力带",
+      tell:"大腿后侧被拉开、臀发力，腰不酸", vid:V("哑铃直腿硬拉 教学") },
+    { id:"bss", nm:"保加利亚蹲", sets:2, reps:"8–10/侧", load:"10/手", rest:90,
+      cue:"后脚搭凳、前脚站远一点；下坐时身体略前倾；起身用前脚踩地，别用后腿蹬；按你的习惯排在这里，和直腿硬拉互补（一个髋铰链、一个单腿蹲）",
+      tell:"前腿股四 + 臀酸，后腿不酸", vid:V("保加利亚分腿蹲") },
     { id:"lc", nm:"俯卧腿弯举", sets:3, reps:"10–12", load:"25–30", rest:60,
       cue:"慢下慢上不甩；顶端停半秒",
       tell:"腿后侧（腘绳）烧", vid:V("俯卧腿弯举") },
-    { id:"c1", nm:"负重卷腹", sets:3, reps:"10–12", load:"胸抱 5–10", rest:45, core:1,
-      cue:"下背贴地，用腹把胸口卷起来；别用手拉脖子；幅度小、顶端停 1 秒",
-      tell:"上腹收紧到发烫，脖子不酸", vid:V("负重卷腹 腹直肌") }
+    { id:"lat3", nm:"单臂绳索侧平举", sets:3, reps:"12–15/侧", load:"自选", rest:60,
+      cue:"站在绳索侧面，外侧手抓把手、从体侧拉起；肘微屈固定，抬到与肩平就停；轻重量、严格，别耸肩、别甩；一侧做完 12–15 次换另一侧，算一组",
+      tell:"中束（肩外侧）烧，斜方不酸、肩不响", vid:V("单臂绳索侧平举 中束") },
+    { id:"c1", nm:"坐姿卷腹机", sets:3, reps:"10–12", load:"自选", rest:45, core:1,
+      cue:"座椅高度调到胸口对准转轴；下背贴住垫子，先卷胸廓再往下压，腰别塌、别拿髋去推；到底停 1 秒，回位到腹肌被拉开但下背不离垫；没有机器就躺地上胸抱 5–10 kg 做负重卷腹",
+      tell:"上腹（胸廓下沿）收紧发烫，髋和脖子不酸", vid:V("坐姿卷腹机 上腹") }
   ]},
   C: { name:"C · 上肢拉", sub:"背主导 · 约 55 分钟", hex:"var(--c)", items:[
-    { id:"pd", nm:"对握高位下拉", sets:6, reps:"10–12", load:"45–50", rest:120,
+    { id:"csr", nm:"器械划船（胸垫支撑）", sets:3, reps:"6–8", load:"自选", rest:120,
+      cue:"胸贴住垫子、抬头；先收肩胛再用手肘往后拉，肘过身体就停；离心 2–3 秒慢慢放；有垫子挡着，别用腰借力；重量选到第 8 下力竭",
+      tell:"肩胛之间（中背）+ 背阔下沿酸，腰不酸", vid:V("器械划船 胸垫 中背") },
+    { id:"pd", nm:"对握高位下拉", sets:4, reps:"10–12", load:"45–50", rest:120,
       cue:"先让肩胛上回旋，再用手肘往下带；胸口微微上提",
       tell:"腋下外沿 + 背阔外沿酸，二头不先累", vid:V("对握高位下拉") },
-    { id:"cr", nm:"坐姿绳索划船", sets:2, reps:"10–12", load:"35–40", rest:90,
-      cue:"胸挺住不后仰；肘贴身往后拉；末端夹一下再回",
-      tell:"肩胛之间 + 背阔酸", vid:V("坐姿绳索划船") },
     { id:"mip", nm:"器械上斜推胸", sets:2, reps:"8–12", load:"自选", rest:90,
       cue:"座椅调到手柄在锁骨下方一点（调高就变推肩）；座椅往前挪，让胸先被拉开再推；3 秒离心 + 顶端停 1 秒；这 2 组可以打到接近力竭，有机器兜着不会压胸",
       tell:"上胸（锁骨下方）烧，前束不先累、肩不顶", vid:V("器械上斜推胸 上胸") },
@@ -602,7 +612,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.24 · 2026-12-01";
+var VER = "v5.29 · 2026-12-14";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
