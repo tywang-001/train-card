@@ -607,12 +607,12 @@ var ORDER = ["A","B","C","D","E","L"];
 var CYCLE = ["A","B","L","C","E","D","L"];
 
 /* ================= 存储 ================= */
-var LS_LOAD="sm_loads_v1", LS_HIS="sm_his_v1", LS_CFG="sm_cfg_v1", LS_SESS="sm_sess_v1", LS_NOTE="sm_notes_v1", LS_CYC="sm_cyc_v1";
+var LS_LOAD="sm_loads_v1", LS_HIS="sm_his_v1", LS_CFG="sm_cfg_v1", LS_SESS="sm_sess_v1", LS_NOTE="sm_notes_v1", LS_CYC="sm_cyc_v1", LS_REST="sm_rest_v1";
 function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.29 · 2026-12-14";
+var VER = "v5.30 · 2026-12-15";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -716,23 +716,47 @@ function applyLook(){
   map.forEach(function(p){ var e = document.getElementById(p[0]); if(e) e.textContent = p[1]; });
 }
 
-/* ================= 休息计时 ================= */
-var T = { on:false, mode:"down", left:0, up:0, id:null };
+/* ================= 休息计时 =================
+   用「绝对时间戳」算剩余，而不是每秒减一：
+   切到别的 App / 锁屏时浏览器会冻结定时器，减一法会把整段休息吞掉（回来还显示满时间）。
+   存 endAt/startAt 后，无论页面被冻结多久，回来一算就是真实剩余；
+   顺便把这几个时间戳写进存储，手机切后台被系统回收、重新打开也能接上。 */
+var T = { on:false, mode:"down", endAt:0, startAt:0, id:null, left:0, up:0 };
+function restLeft(){
+  return Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000));
+}
+function restUp(){
+  return Math.max(0, Math.floor((Date.now() - T.startAt) / 1000));
+}
+function restSave(){
+  try{
+    if(T.on){ wr(LS_REST, { mode:T.mode, endAt:T.endAt, startAt:T.startAt }); }
+    else { localStorage.removeItem(LS_REST); }
+  }catch(e){}
+}
 function openRest(sec){
   if(sec<=0) return;
-  T.on=true; T.mode=cfg.mode; T.left=sec|0; T.up=0;
+  T.on=true; T.mode=cfg.mode;
+  T.endAt = Date.now() + (sec|0) * 1000;
+  T.startAt = Date.now();
+  T.left = sec|0; T.up = 0;
   $("#restbar").className="on";
   document.body.classList.add("resting");
   paintRest();
+  restSave();
   if(T.id) clearInterval(T.id);
-  T.id=setInterval(function(){
-    if(T.mode==="down"){
-      T.left--;
-      if(T.left<=0){ closeRest(); beep(2); buzz(); return; }
-    } else { T.up++; }
-    paintRest();
-  },1000);
+  T.id = setInterval(restTick, 250);
   if(S.day) renderSession(true);
+}
+function restTick(){
+  if(!T.on) return;
+  if(T.mode==="down"){
+    T.left = restLeft();
+    if(T.left<=0){ closeRest(); beep(2); buzz(); return; }
+  } else {
+    T.up = restUp();
+  }
+  paintRest();
 }
 function paintRest(){
   if(!T.on) return;
@@ -743,17 +767,45 @@ function closeRest(){
   T.on=false; if(T.id){ clearInterval(T.id); T.id=null; }
   $("#restbar").className="";
   document.body.classList.remove("resting");
+  restSave();
   if(S.day) renderSession(true);
+}
+/* 从存储里接上没走完的休息（页面被回收 / 刷新 / 切 App 回来） */
+function restResume(){
+  var r = null;
+  try{ r = rd(LS_REST, null); }catch(e){}
+  if(!r || !r.mode) return false;
+  if(r.mode === "down"){
+    if(!r.endAt || r.endAt <= Date.now() - 1000){ try{ localStorage.removeItem(LS_REST); }catch(e){} return false; }
+    T.on=true; T.mode="down"; T.endAt=r.endAt; T.startAt=r.startAt||Date.now();
+    T.left=restLeft(); T.up=0;
+  } else {
+    if(!r.startAt) return false;
+    T.on=true; T.mode="up"; T.startAt=r.startAt; T.endAt=r.endAt||0;
+    T.up=restUp(); T.left=0;
+  }
+  $("#restbar").className="on";
+  document.body.classList.add("resting");
+  paintRest();
+  if(T.id) clearInterval(T.id);
+  T.id = setInterval(restTick, 250);
+  return true;
 }
 $("#restbar").addEventListener("click", function(e){
   var b=e.target.closest("[data-r]"); if(!b) return;
   var a=b.getAttribute("data-r");
   if(a==="skip"){ closeRest(); }
-  else if(a==="add"){ if(T.mode==="down") T.left+=15; else T.up-=15; paintRest(); }
+  else if(a==="add"){
+    if(T.mode==="down"){ T.endAt += 15000; T.left = restLeft(); }
+    else { T.startAt -= 15000; T.up = restUp(); }
+    restSave(); paintRest();
+  }
   else if(a==="sub"){
-    if(T.mode==="down"){ T.left=Math.max(0,T.left-15); if(T.left===0){ closeRest(); beep(2); buzz(); } }
-    else T.up=Math.max(0,T.up-15);
-    paintRest();
+    if(T.mode==="down"){
+      T.endAt -= 15000; T.left = restLeft();
+      if(T.left<=0){ closeRest(); beep(2); buzz(); return; }
+    } else { T.startAt += 15000; T.up = restUp(); }
+    restSave(); paintRest();
   }
 });
 
@@ -1851,7 +1903,11 @@ if(window.matchMedia){
   }catch(e){}
 }
 document.addEventListener("visibilitychange", function(){
-  if(document.visibilityState==="visible" && S.day) keepAwake();
+  if(document.visibilityState==="visible"){
+    if(S.day) keepAwake();
+    if(T.on) restTick();      // 回来立刻按真实时间校正，别让冻住的数字留在屏幕上
+    else restResume();
+  }
 });
 
 applyTheme();
@@ -1867,6 +1923,7 @@ applyLook();
   bindPhotoView();
   if(sess){ TAB = "fit"; renderApp(); }
   else { renderApp(); }
+  restResume();   /* 上次休息没走完：接着倒数（页面被回收也不会丢） */
 })();
 </script>
 </body>
