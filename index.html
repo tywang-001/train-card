@@ -133,6 +133,7 @@
   .bar-outer{height:6px;background:var(--zebra);border-radius:99px;overflow:hidden;margin-top:8px}
   .bar-inner{height:100%;width:0;transition:width .25s;background:var(--a)}
   .exname{font-size:26px;font-weight:800;letter-spacing:.5px;margin:2px 0 6px}
+  .exname .pg{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:4px}
   .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--muted);align-items:center}
   .dot{width:4px;height:4px;border-radius:99px;background:var(--muted);display:inline-block;opacity:.5}
 
@@ -474,108 +475,105 @@ function V(q){ return "https://search.bilibili.com/all?keyword=" + encodeURIComp
 
 var PLAN = {
   A: { name:"A · 上肢推", sub:"胸主导 · 约 50 分钟", hex:"var(--a)", items:[
-    { id:"bbp", nm:"杠铃卧推", sets:4, reps:"6–8", load:"55–60 含杆", rest:180,
+    { id:"bbp", pg:"4 组都到 8 次、末组还剩 1 次 → +2.5", nm:"杠铃卧推", sets:4, reps:"6–8", load:"55–60 含杆", rest:180,
       cue:"先单车 5 分钟 + 弹力带外旋 2×15；空杆 20×10 → 30×5 → 40×3 → 50×2 再上工作重量；肩胛后下压住不松、脚踩实；杠铃落到乳头上方一点，肘约 45–60° 不外展；放架子保险销，单人别硬顶最后一组",
       tell:"胸整体吃力、三头跟着酸；肩前侧不疼、不塌肩、不晃", vid:V("杠铃卧推 正确姿势") },
-    { id:"inc", nm:"上斜哑铃推 30°", sets:3, reps:"8–10", load:"15–17.5", rest:90,
+    { id:"inc", pg:"3 组都到 10 次 → 每只 +2.5", nm:"上斜哑铃推 30°", sets:3, reps:"8–10", load:"15–17.5", rest:90,
       cue:"凳 30° 不是 45°；下到锁骨下方一点；别耸肩去够",
       tell:"锁骨下面那块（上胸）酸胀", vid:V("上斜哑铃卧推 30度") },
-    { id:"row", nm:"T 杆划船", sets:4, reps:"8–10", load:"25–30", rest:120,
-      cue:"肩胛先动、再拉手肘；身不后仰；拉到腹或胸下沿",
-      tell:"肩胛之间 + 背阔酸，下背不酸", vid:V("T杆划船 正确姿势") },
-    { id:"lat", nm:"侧平举", sets:4, reps:"12–15", load:"10", rest:60,
+    { id:"lat", pg:"4 组都到 15 次 → 每只 +2.5", nm:"侧平举", sets:4, reps:"12–15", load:"10", rest:60,
       cue:"小指略高、肘微屈；抬到肩平就停；下放数 2 秒；留 1 下力气，别做到抖",
       tell:"中束烧，斜方不酸、脖子不紧", vid:V("哑铃侧平举 中束") },
-    { id:"tri", nm:"绳索下压", sets:2, reps:"12–15", load:"20–25", rest:60,
+    { id:"row", pg:"4 组都到 10 次 → +2.5", nm:"T 杆划船", sets:4, reps:"8–10", load:"25–30", rest:120,
+      cue:"肩胛先动、再拉手肘；身不后仰；拉到腹或胸下沿",
+      tell:"肩胛之间 + 背阔酸，下背不酸", vid:V("T杆划船 正确姿势") },
+    { id:"tri", pg:"2 组都到 15 次 → +1 档", nm:"绳索下压", sets:2, reps:"12–15", load:"20–25", rest:60,
       cue:"肘固定在体侧不动；下压到底再回；别用身体压",
       tell:"三头外侧（手臂后面）烧", vid:V("绳索下压 三头") },
-    { id:"fr1", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
+    { id:"fr1", pg:"2 组都到 15 次 → +1 档", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
       cue:"绳高于头，往额头方向拉；末端外旋（手背朝上）",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") }
   ]},
   B: { name:"B · 下肢蹲", sub:"唯一腿日 · 约 55 分钟", hex:"var(--b)", items:[
-    { id:"sq", nm:"杠铃深蹲", sets:4, reps:"6–8", load:"70 含杆", rest:180,
+    { id:"sq", pg:"4 组都到 8 次 → +5", nm:"杠铃深蹲", sets:4, reps:"6–8", load:"70 含杆", rest:180,
       cue:"先单车 5 分钟 + 徒手深蹲 15 下；空杆 10 → 40 做 5 再上重量；屁股先往后坐再往下；膝盖跟脚尖；全程别塌腰",
       tell:"大腿前侧 + 臀酸，腰不酸、膝盖不内扣", vid:V("杠铃深蹲 新手 教学") },
-    { id:"lp", nm:"腿举", sets:3, reps:"10–12", load:"120 起", rest:120,
+    { id:"lp", pg:"3 组都到 12 次 → +10", nm:"腿举", sets:3, reps:"10–12", load:"120 起", rest:120,
       cue:"背和腰贴住靠垫、别拱起来；下到大腿约 90°；膝盖始终跟脚尖同向，别锁死；选到第 12 次刚好力竭的重量",
       tell:"大腿前侧烧，膝盖不疼、腰不顶", vid:V("腿举 正确姿势") },
-    { id:"sdl", nm:"哑铃直腿硬拉", sets:2, reps:"8–10", load:"20–25/手", rest:120,
+    { id:"sdl", pg:"2 组都到 10 次 → 每只 +2.5", nm:"哑铃直腿硬拉", sets:2, reps:"8–10", load:"20–25/手", rest:120,
       cue:"双脚与髋同宽，哑铃贴大腿前侧；膝微屈固定，髋往后推、哑铃顺腿滑到小腿中段；背保持平别拱；起来用臀和腘绳把髋顶回来，别用腰提；握力先累就换壶铃或加助力带",
       tell:"大腿后侧被拉开、臀发力，腰不酸", vid:V("哑铃直腿硬拉 教学") },
-    { id:"bss", nm:"保加利亚蹲", sets:2, reps:"8–10/侧", load:"10/手", rest:90,
+    { id:"bss", pg:"每侧都到 10 次 → 每手 +2.5", nm:"保加利亚蹲", sets:2, reps:"8–10/侧", load:"10/手", rest:90,
       cue:"后脚搭凳、前脚站远一点；下坐时身体略前倾；起身用前脚踩地，别用后腿蹬；按你的习惯排在这里，和直腿硬拉互补（一个髋铰链、一个单腿蹲）",
       tell:"前腿股四 + 臀酸，后腿不酸", vid:V("保加利亚分腿蹲") },
-    { id:"lc", nm:"俯卧腿弯举", sets:3, reps:"10–12", load:"25–30", rest:60,
+    { id:"lc", pg:"3 组都到 12 次 → +1 档", nm:"俯卧腿弯举", sets:3, reps:"10–12", load:"25–30", rest:60,
       cue:"慢下慢上不甩；顶端停半秒",
       tell:"腿后侧（腘绳）烧", vid:V("俯卧腿弯举") },
-    { id:"lat3", nm:"单臂绳索侧平举", sets:3, reps:"12–15/侧", load:"自选", rest:60,
+    { id:"lat3", pg:"每侧都到 15 次 → +1 档", nm:"单臂绳索侧平举", sets:3, reps:"12–15/侧", load:"自选", rest:60,
       cue:"站在绳索侧面，外侧手抓把手、从体侧拉起；肘微屈固定，抬到与肩平就停；轻重量、严格，别耸肩、别甩；一侧做完 12–15 次换另一侧，算一组",
       tell:"中束（肩外侧）烧，斜方不酸、肩不响", vid:V("单臂绳索侧平举 中束") },
-    { id:"c1", nm:"坐姿卷腹机", sets:3, reps:"10–12", load:"自选", rest:45, core:1,
+    { id:"c1", pg:"3 组都到 12 次 → +1 档", nm:"坐姿卷腹机", sets:3, reps:"10–12", load:"自选", rest:45, core:1,
       cue:"座椅高度调到胸口对准转轴；下背贴住垫子，先卷胸廓再往下压，腰别塌、别拿髋去推；到底停 1 秒，回位到腹肌被拉开但下背不离垫；没有机器就躺地上胸抱 5–10 kg 做负重卷腹",
       tell:"上腹（胸廓下沿）收紧发烫，髋和脖子不酸", vid:V("坐姿卷腹机 上腹") }
   ]},
   C: { name:"C · 上肢拉", sub:"背主导 · 约 55 分钟", hex:"var(--c)", items:[
-    { id:"csr", nm:"器械划船（胸垫支撑）", sets:3, reps:"6–8", load:"自选", rest:120,
+    { id:"csr", pg:"3 组都到 8 次 → +5", nm:"器械划船（胸垫支撑）", sets:3, reps:"6–8", load:"自选", rest:120,
       cue:"胸贴住垫子、抬头；先收肩胛再用手肘往后拉，肘过身体就停；离心 2–3 秒慢慢放；有垫子挡着，别用腰借力；重量选到第 8 下力竭",
       tell:"肩胛之间（中背）+ 背阔下沿酸，腰不酸", vid:V("器械划船 胸垫 中背") },
-    { id:"pd", nm:"对握高位下拉", sets:4, reps:"10–12", load:"45–50", rest:120,
+    { id:"pd", pg:"4 组都到 12 次 → +2.5", nm:"对握高位下拉", sets:4, reps:"10–12", load:"45–50", rest:120,
       cue:"先让肩胛上回旋，再用手肘往下带；胸口微微上提",
       tell:"腋下外沿 + 背阔外沿酸，二头不先累", vid:V("对握高位下拉") },
-    { id:"mip", nm:"器械上斜推胸", sets:2, reps:"8–12", load:"自选", rest:90,
+    { id:"mip", pg:"2 组都到 12 次 → +1 档", nm:"器械上斜推胸", sets:2, reps:"8–12", load:"自选", rest:90,
       cue:"座椅调到手柄在锁骨下方一点（调高就变推肩）；座椅往前挪，让胸先被拉开再推；3 秒离心 + 顶端停 1 秒；这 2 组可以打到接近力竭，有机器兜着不会压胸",
       tell:"上胸（锁骨下方）烧，前束不先累、肩不顶", vid:V("器械上斜推胸 上胸") },
-    { id:"fly", nm:"坐姿夹胸", sets:2, reps:"12–15", load:"40", rest:60,
-      cue:"手臂不完全伸直、肘微屈固定；夹住 1 秒；肩不前顶",
-      tell:"胸中间夹紧感 —— 是夹不是推", vid:V("坐姿夹胸 器械 教学") },
-    { id:"pdn", nm:"直臂下压", sets:2, reps:"12–15", load:"4 片", rest:60,
+    { id:"pdn", pg:"2 组都到 15 次 → +1 片", nm:"直臂下压", sets:2, reps:"12–15", load:"4 片", rest:60,
       cue:"先扣腕再肩前伸；手臂基本伸直，用背把杆压下去",
       tell:"背阔外沿酸；肩膀疼就停，换面拉补", vid:V("直臂下压 背阔肌") },
-    { id:"rev", nm:"坐姿反飞鸟", sets:2, reps:"15", load:"5", rest:60,
+    { id:"rev", pg:"每组都到 15 次且不耸肩 → +1 档", nm:"坐姿反飞鸟", sets:2, reps:"15", load:"5", rest:60,
       cue:"顶端停 1–2 秒 + 抗阻下放；肘微屈、别耸肩；5 kg 就够",
       tell:"后束烧，斜方不酸", vid:V("坐姿反飞鸟 后束") },
-    { id:"curl", nm:"哑铃弯举", sets:3, reps:"10–12", load:"10", rest:60,
+    { id:"curl", pg:"3 组都到 12 次 → 每只 +2.5", nm:"哑铃弯举", sets:3, reps:"10–12", load:"10", rest:60,
       cue:"肘固定不动；下放 2–3 秒",
       tell:"二头烧，前臂不先累", vid:V("哑铃弯举 教学") },
-    { id:"lat", nm:"侧平举", sets:4, reps:"12–15", load:"10", rest:60,
+    { id:"lat_c", pg:"4 组都到 20 次 → 每只 +2.5", nm:"侧平举", sets:4, reps:"12–15", load:"10", rest:60,
       cue:"轻重量、严格；抬到肩平就停；留 1 下力气",
       tell:"中束烧，脖子不紧", vid:V("哑铃侧平举 中束") }
   ]},
   D: { name:"D · 背宽 + 后束", sub:"背宽 · 中背 · 后束 · 约 45 分钟", hex:"var(--d)", items:[
-    { id:"pdl", nm:"宽握高位下拉", sets:4, reps:"10–12", load:"35–40", rest:120,
+    { id:"pdl", pg:"4 组都到 12 次 → +2.5", nm:"宽握高位下拉", sets:4, reps:"10–12", load:"35–40", rest:120,
       cue:"握距比肩宽一掌；先沉肩，再用手肘往两侧下拉到锁骨上方；别用身体后仰去带；末组可降到 30 做满 12 下",
       tell:"背阔外侧 + 大圆肌（腋下外沿）酸，二头不先累", vid:V("宽握高位下拉 背阔肌") },
-    { id:"drow", nm:"单臂哑铃划船", sets:3, reps:"8–10/侧", load:"22.5–25", rest:90,
+    { id:"drow", pg:"每侧都到 10 次 → 每只 +2.5", nm:"单臂哑铃划船", sets:3, reps:"8–10/侧", load:"22.5–25", rest:90,
       cue:"一手撑凳、背放平；肘贴身往髋方向拉，别耸肩、别转体；拉到最高停半秒",
       tell:"背阔下沿 + 中背酸，下背不酸", vid:V("单臂哑铃划船 教学") },
-    { id:"pdn", nm:"直臂下压", sets:2, reps:"12–15", load:"4 片", rest:60,
+    { id:"pdn", pg:"2 组都到 15 次 → +1 片", nm:"直臂下压", sets:2, reps:"12–15", load:"4 片", rest:60,
       cue:"先扣腕再肩前伸；手臂基本伸直，用背把杆压下去",
       tell:"背阔外沿酸；肩膀疼就停，换面拉补", vid:V("直臂下压 背阔肌") },
-    { id:"rev", nm:"坐姿反飞鸟", sets:3, reps:"15", load:"5", rest:60,
+    { id:"rev", pg:"每组都到 15 次且不耸肩 → +1 档", nm:"坐姿反飞鸟", sets:3, reps:"15", load:"5", rest:60,
       cue:"顶端停 1–2 秒 + 抗阻下放；肘微屈、别耸肩；5 kg 就够",
       tell:"后束烧，斜方不酸", vid:V("坐姿反飞鸟 后束") },
-    { id:"fr2", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
+    { id:"fr2", pg:"2 组都到 15 次 → +1 档", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
       cue:"绳高于头，往额头方向拉；末端外旋（手背朝上）",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") },
-    { id:"c2", nm:"悬垂举腿", sets:3, reps:"10–12", load:"自重", rest:60, core:1,
+    { id:"c2", pg:"直腿能满 12 次 → 脚踝加 2.5 kg", nm:"悬垂举腿", sets:3, reps:"10–12", load:"自重", rest:60, core:1,
       cue:"先卷腹再抬腿，别甩；控制下放 2 秒；身体不晃",
       tell:"下腹收紧，肩不耸", vid:V("悬垂举腿 下腹") }
   ]},
   E: { name:"E · 肩 + 手臂", sub:"中束主导 · 约 40 分钟", hex:"#c9a227", items:[
-    { id:"lat2", nm:"侧平举", sets:5, reps:"12–15", load:"10", rest:60,
+    { id:"lat2", pg:"5 组都能做满 15 次 → +2.5", nm:"侧平举", sets:5, reps:"12–15", load:"10", rest:60,
       cue:"末组可降到 7.5 做 15 下；抬到肩平停，不耸肩",
       tell:"中束烧，斜方不酸", vid:V("哑铃侧平举 中束") },
-    { id:"ohp", nm:"坐姿哑铃推举", sets:3, reps:"8–10", load:"12.5–15", rest:90,
+    { id:"ohp", pg:"3 组都到 10 次 → 每只 +2.5", nm:"坐姿哑铃推举", sets:3, reps:"8–10", load:"12.5–15", rest:90,
       cue:"肘在身体略前方、不完全展开；下到耳朵高度；核心收紧不塌腰",
       tell:"肩整体酸；腰不酸、肩不响", vid:V("坐姿哑铃推举") },
-    { id:"rfly", nm:"坐姿外旋侧平举", sets:2, reps:"15", load:"5", rest:60,
+    { id:"rfly", pg:"2 组都到 15 次 → +2.5", nm:"坐姿外旋侧平举", sets:2, reps:"15", load:"5", rest:60,
       cue:"拇指朝上、肘微屈略高于手；抬到与肩平就停，不耸肩；5 kg 就够",
       tell:"中束 + 肩后侧外旋肌酸，肩不响", vid:V("坐姿侧平举 外旋 教学") },
-    { id:"fr2", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
+    { id:"fr2", pg:"2 组都到 15 次 → +1 档", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
       cue:"绳高于头，往额头方向拉；末端外旋；别耸肩",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") },
-    { id:"ss", nm:"三头 + 二头超级组", sets:3, reps:"12+12", load:"下压20 / 弯举10", rest:60,
+    { id:"ss", pg:"12+12 都做满 → 两边各 +2.5", nm:"三头 + 二头超级组", sets:3, reps:"12+12", load:"下压20 / 弯举10", rest:60,
       cue:"下压 12 + 弯举 12，中间不歇；一轮做完再休息",
       tell:"手臂泵感上来，肘不疼", vid:V("三头二头 超级组") }
   ]},
@@ -612,7 +610,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.30 · 2026-12-15";
+var VER = "v5.31 · 2026-12-16";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
@@ -1713,7 +1711,7 @@ function renderSession(keepScroll){
      + '</div>';
 
   h += '<div style="margin-top:16px">'
-     +   '<div class="exname">'+it.nm+'</div>'
+     +   '<div class="exname">'+it.nm+(it.pg ? '<span class="pg">（'+it.pg+'）</span>' : '')+'</div>'
      +   '<div class="meta"><span>'+it.sets+' 组 × '+it.reps+'</span><span class="dot"></span>'
      +     '<span>动作间休息 '+it.rest+' 秒</span></div>'
      + '</div>';
