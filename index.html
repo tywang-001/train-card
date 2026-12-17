@@ -567,9 +567,9 @@ var PLAN = {
     { id:"ohp", pg:"3 组都到 10 次 → 每只 +2.5", nm:"坐姿哑铃推举", sets:3, reps:"8–10", load:"12.5–15", rest:90,
       cue:"肘在身体略前方、不完全展开；下到耳朵高度；核心收紧不塌腰",
       tell:"肩整体酸；腰不酸、肩不响", vid:V("坐姿哑铃推举") },
-    { id:"rfly", pg:"2 组都到 15 次 → +2.5", nm:"坐姿外旋侧平举", sets:2, reps:"15", load:"5", rest:60,
-      cue:"拇指朝上、肘微屈略高于手；抬到与肩平就停，不耸肩；5 kg 就够",
-      tell:"中束 + 肩后侧外旋肌酸，肩不响", vid:V("坐姿侧平举 外旋 教学") },
+    { id:"rfly2", pg:"2 组都到 15 次 → +1 档", nm:"下胸滑轮水平外展（外旋）", sets:2, reps:"12–15", load:"7.5–10", rest:60,
+      cue:"滑轮调到下胸高度，侧身站；拇指朝上（外旋）、肘微屈略高于手，手臂从身体前方约 30° 位往侧外扫；抬到与肩平就停，不耸肩、躯干不转不后仰；离心 3 秒，顶端停 1–2 秒",
+      tell:"中束中段 + 肩后侧发烫；酸的是脖子侧面就是重量大了", vid:V("绳索 侧平举 外旋 教学") },
     { id:"fr2", pg:"2 组都到 15 次 → +1 档", nm:"面拉", sets:2, reps:"15", load:"10–15", rest:60,
       cue:"绳高于头，往额头方向拉；末端外旋；别耸肩",
       tell:"后束 + 肩胛之间发酸", vid:V("面拉 face pull 教学") },
@@ -610,7 +610,7 @@ function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; 
 function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 var DEF = { mode:"down", theme:"auto", bg:"", bgBlur:0, veil:0.28, glassA:0.72, glassBlur:16, fit:"cover" };
-var VER = "v5.31 · 2026-12-16";
+var VER = "v5.32 · 2026-12-16";
 var cfg = rd(LS_CFG, {});
 for(var k in DEF){ if(cfg[k]===undefined) cfg[k]=DEF[k]; }
 var loads = rd(LS_LOAD, {});
